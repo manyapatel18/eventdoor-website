@@ -1,0 +1,182 @@
+.comparison-container {
+    background: #0f172a;
+    border-radius: 24px;
+    padding: 24px;
+    width: 900px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.comparison-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.comparison-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.close-comp-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.close-comp-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    transform: rotate(90deg);
+}
+
+.comparison-grid {
+    display: flex;
+    flex-direction: column;
+}
+
+.comparison-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 1fr;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.2s ease;
+}
+
+.comparison-row:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.comparison-row.highlight {
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.comp-cell {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.comp-cell.side-label {
+    justify-content: flex-start;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.val-cell {
+    color: #e2e8f0;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.vendor-header-cell {
+    flex-direction: column;
+    padding-bottom: 30px;
+}
+
+.vendor-comp-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(99, 102, 241, 0.3);
+}
+
+.vendor-comp-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vendor-header-cell h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.25rem;
+    color: white;
+}
+
+.badge-type {
+    font-size: 0.75rem;
+    background: rgba(99, 102, 241, 0.15);
+    color: #818cf8;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.stat-val {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.verified {
+    color: #4ade80;
+}
+
+.book-btn-sm {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    border: none;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.book-btn-sm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.footer-actions {
+    border-bottom: none;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .comparison-row {
+        grid-template-columns: 100px 1fr 1fr;
+    }
+
+    .comp-cell {
+        padding: 12px 8px;
+        font-size: 0.9rem;
+    }
+
+    .comp-cell.side-label {
+        font-size: 0.65rem;
+    }
+
+    .vendor-comp-img {
+        width: 80px;
+        height: 80px;
+    }
+}

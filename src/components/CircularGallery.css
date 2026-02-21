@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap');
+
+:root {
+    --bg-deep: #020204;
+    --accent-blue: #4a3aff;
+    --accent-pink: #ff0080;
+    --text-pure: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.4);
+}
+
+.circular-gallery-wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-deep);
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+
+    /* Center breakout for any layout */
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+}
+
+/* ===== BRANDING & TYPOGRAPHY ===== */
+.gallery-ui-container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 20;
+    pointer-events: none;
+    padding: 2rem;
+}
+
+.brand-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+    color: var(--accent-blue);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.2s forwards;
+}
+
+.ultra-headline {
+    font-size: clamp(3rem, 12vw, 8rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--text-pure);
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    margin: 0;
+    opacity: 0;
+    animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+.glow-text {
+    background: linear-gradient(to right, #fff, var(--accent-blue), #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+.description-text {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    max-width: 500px;
+    margin-top: 3rem;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.8s forwards;
+}
+
+/* ===== UI ELEMENTS ===== */
+.scroll-indicator {
+    position: absolute;
+    bottom: 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeIn 2s ease-out 1.5s forwards;
+}
+
+.scroll-indicator .line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--accent-blue), transparent);
+}
+
+.scroll-indicator span {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: var(--text-dim);
+}
+
+/* ===== OVERLAYS ===== */
+.vignette-final {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%,
+            transparent 0%,
+            rgba(2, 2, 4, 0.2) 40%,
+            rgba(2, 2, 4, 0.8) 85%,
+            var(--bg-deep) 100%);
+    pointer-events: none;
+    z-index: 15;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .ultra-headline {
+        font-size: 4rem;
+    }
+
+    .brand-tag {
+        font-size: 0.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .description-text {
+        font-size: 0.85rem;
+        padding: 0 1rem;
+    }
+}

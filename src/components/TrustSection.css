@@ -1,0 +1,107 @@
+.trust-section {
+    padding: 100px 0;
+    background: var(--bg-primary);
+    /* Deep midnight navy */
+    /* Matches your midnight navy theme */
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.trust-container {
+    width: 100%;
+}
+
+.trust-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.trust-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--text-secondary);
+    opacity: 0.6;
+    text-transform: uppercase;
+}
+
+.marquee-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+}
+
+.marquee-mask-left,
+.marquee-mask-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 15vw;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.marquee-mask-left {
+    left: 0;
+    background: linear-gradient(to right, var(--bg-primary) 0%, transparent 100%);
+}
+
+.marquee-mask-right {
+    right: 0;
+    background: linear-gradient(to left, var(--bg-primary) 0%, transparent 100%);
+}
+
+.marquee-content {
+    display: flex;
+    gap: 3rem;
+    padding: 20px 0;
+    white-space: nowrap;
+}
+
+.logo-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1.5rem 3rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+    min-width: 240px;
+}
+
+.logo-card:hover {
+    background: rgba(59, 130, 246, 0.05);
+    border-color: rgba(59, 130, 246, 0.2);
+    transform: translateY(-2px);
+}
+
+.brand-logo-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    opacity: 0.7;
+    letter-spacing: -0.02em;
+    font-family: 'Inter', sans-serif;
+    transition: opacity 0.3s ease;
+}
+
+.logo-card:hover .brand-logo-text {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .logo-card {
+        padding: 1rem 2rem;
+        min-width: 180px;
+    }
+
+    .brand-logo-text {
+        font-size: 1.1rem;
+    }
+}
